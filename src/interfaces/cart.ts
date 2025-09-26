@@ -49,3 +49,10 @@ export interface InnerCartProduct {
     ratingsAverage: number;
     id: string;
 }
+
+// export interface RemoveCartProductResponse {
+//   status: string;
+//   numOfCartItems: number;
+//   cartId: string;
+//   data: CartResponseData<InnerCartProduct>;
+// }

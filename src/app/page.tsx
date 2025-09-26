@@ -1,13 +1,45 @@
+ "use client";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { useEffect } from "react";
+// import { useDispatch, useSelector } from "react-redux";
+// import { getAllProducts } from "@/redux/slices/productsSlice";
+// import { AppDispatch, RootState } from "@/redux/store";
+
 
 export default function Home() {
+  // const { count } = useSelector((state:RootState ) => state.counter);
+  // const { products } = useSelector((state:RootState ) => state.products);
+  // console.log(products)
+  // const dispatch = useDispatch<AppDispatch>();
+
+  // useEffect(() => {
+  //   dispatch(getAllProducts());
+  // },[]);
+  
+
+  useEffect(() => {
+    async function getUsers() {
+      const response = await fetch("http://localhost:3000/api/users").then(
+        (res) => res.json()
+      );
+      console.log(response);
+      
+    }
+    getUsers();
+  }, []);
   return (
     <div className="container mx-auto px-4 py-40">
       <div className="text-center space-y-6">
         <h1 className="text-4xl font-bold tracking-tight lg:text-6xl">
-          Welcome to TechMart
+          Welcome to TrendyLoop 
         </h1>
+        {/* <div className="flex justify-center gap-4">
+          <Button onClick={() => dispatch(increment())}>+</Button>
+          <Button onClick={() => dispatch(increase(5))}>++++</Button>
+          <Button onClick={() => dispatch(decrement())}>-</Button>
+
+        </div> */}
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
           Discover the latest technology, fashion, and lifestyle products.
           Quality guaranteed with fast shipping and excellent customer service.

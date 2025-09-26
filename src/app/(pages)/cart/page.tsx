@@ -10,10 +10,12 @@ import InnerCart from "./InnerCart";
 
 export default async function Cart() {
   async function fetchCart() {
-    return await apiServices .getUserCart();
+    const response =  await apiServices .getUserCart();
+    return response;
   }
 
   const response = await fetchCart();
+  
 
 
   return (

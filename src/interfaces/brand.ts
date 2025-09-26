@@ -5,4 +5,5 @@ export interface Brand {
   image: string;
   createdAt?: string;
   updatedAt?: string;
+  description?: string;
 }

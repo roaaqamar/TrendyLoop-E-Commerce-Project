@@ -4,6 +4,9 @@ import "./globals.css";
 import { Footer, Navbar } from "@/components";
 import { Toaster } from 'react-hot-toast';
 import CartContextProvider from "@/context/cartContext";
+import { Provider } from "react-redux";
+import { store } from "@/redux/store";
+import ProvidersContainer from "@/components/ProvidersContainer/ProvidersContainer";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -29,13 +32,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <CartContextProvider>
-           <Navbar />
+       <ProvidersContainer>
+        <Navbar />
         {children}
-        </CartContextProvider>
-       
         <Toaster />
         <Footer />
+       </ProvidersContainer>
       </body>
     </html>
   );

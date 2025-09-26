@@ -19,6 +19,7 @@ export default function InnerCart({cartData} : InnerCartProps) {
     const [innerCartData, setInnerCartData] = useState<GetUserCartResponse>(cartData);
    const [isClearingCart, setIsClearingCart] = useState(false);
    const {setCartCount} = useContext(cartContext);
+   const [checkoutLoading, setCheckoutLoading] = useState(false);
 
    useEffect(() =>{
     setCartCount!(innerCartData.numOfCartItems);
@@ -68,6 +69,14 @@ export default function InnerCart({cartData} : InnerCartProps) {
 
 
         }
+
+        async function handlCheckOut(){
+          setCheckoutLoading(true);
+          const response = await apiServices.checkout(cartData.cartId);
+          
+          setCheckoutLoading(false);
+          location.href = response.session.url;
+        }
     
 
 
@@ -90,11 +99,19 @@ export default function InnerCart({cartData} : InnerCartProps) {
            {/* Cart Items */}
            <div className="lg:col-span-2">
              <div className="space-y-4">
-               {innerCartData.data.products.map((item) => (
+               {/* {innerCartData.data.products.map((item) => (
                    <CartProduct handlRemoveCartItem={handlRemoveCartItem} item={item} 
                    handlupdateProductCartCount={handlupdateProductCartCount}/>
                  
-               ))}
+               ))} */}
+               {innerCartData.data.products.map((item) => (
+  <CartProduct
+    key={item.product._id}  
+    handlRemoveCartItem={handlRemoveCartItem}
+    item={item}
+    handlupdateProductCartCount={handlupdateProductCartCount}
+  />
+))}
              </div>
    
              {/* Clear Cart */}
@@ -134,7 +151,11 @@ export default function InnerCart({cartData} : InnerCartProps) {
                  <span>{formatPrice(innerCartData.data.totalCartPrice)}</span>
                </div>
    
-               <Button className="w-full" size="lg">
+               <Button 
+               disabled={checkoutLoading}
+               onClick={handlCheckOut}className="w-full" size="lg">
+
+               { checkoutLoading && <Loader2 className="animate-spin"/>}
                  Proceed to Checkout
                </Button>
    

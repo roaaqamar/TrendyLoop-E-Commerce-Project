@@ -23,7 +23,7 @@ export default function ProductDetailPage() {
   const [error, setError] = useState(null);
   const [selectedImage, setSelectedImage] = useState(-1);
   const [addToCardLoading, setaddToCardLoading] = useState(false);
-  const {handlAddToCart} = useContext(cartContext);
+  const {handleAddToCart} = useContext(cartContext);
 
   async function fetchProductDetails(){
     setLoading(true);
@@ -189,7 +189,7 @@ export default function ProductDetailPage() {
             <AddedToCartButton 
             addToCardLoading={addToCardLoading} 
             handlAddToCart={() => 
-                handlAddToCart!(product._id, setaddToCardLoading)} 
+                handleAddToCart!(product._id, setaddToCardLoading)} 
             productQuantity={product.quantity}
             />
             <Button variant="outline" size="lg">
